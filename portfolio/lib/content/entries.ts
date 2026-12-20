@@ -16,7 +16,8 @@ import type { Entry } from './types'
 export const entries: Entry[] = [
   // @sync:new  scripts/sync.mjs puts drafts with no other section here
   // From voice-lab's README: the numbers are its measurements, the dataset is
-  // the YouTube videos this site links to. No samples or weights are published.
+  // the YouTube videos this site links to. The write-up has a real-or-clone
+  // test; the model weights are not published.
   {
     slug: 'voice-clone',
     title: 'Cloning my own voice, locally',
@@ -912,7 +913,8 @@ export const entries: Entry[] = [
     org: 'Shadow Labz',
   },
   // The description names Jay, as Solutions Engineer, alongside Karmel
-  // Elshinnawi, Director of Product.
+  // Elshinnawi, Director of Product. Starts at 13:11, where Karmel hands over
+  // to him; his part runs through about 24:36.
   {
     slug: 'after-midnight-ep-01-ledger-9',
     title: 'After Midnight, Ep. 01: Ledger 9 Network Updates',
@@ -923,7 +925,7 @@ export const entries: Entry[] = [
     practices: ['Developer Relations'],
     domains: ['Blockchain & Web3'],
     cover: { src: '/images/after-midnight-ep-01-ledger-9.jpg', alt: 'After Midnight, Ep. 01: Ledger 9 Network Updates' },
-    href: 'https://www.youtube.com/watch?v=q--UXHXal-w&t=598s',
+    href: 'https://www.youtube.com/watch?v=q--UXHXal-w&t=791',
     org: 'Midnight',
   },
   {

@@ -1,3 +1,5 @@
+import type { Round } from '@/components/RealOrClone'
+
 /**
  * Long-form write-ups for entries that have one.
  *
@@ -19,6 +21,7 @@ export type Block =
   | { kind: 'embed'; src: string; title: string; ratio?: 'video' | 'page' }
   | { kind: 'links'; title?: string; items: Array<{ label: string; href: string }> }
   | { kind: 'section'; title: string; body?: string[]; bullets?: string[]; ordered?: boolean }
+  | { kind: 'realOrClone'; rounds: Round[]; source?: { label: string; href: string } }
 
 export interface Writeup {
   /** Matches Entry.detail. */
@@ -43,9 +46,49 @@ export const writeups: Writeup[] = [
     needsRewrite: true,
     body: [
       'I wanted my own voice for demo videos, and later podcasts, without sending recordings of it to a cloud service. So everything here runs on one PC with an RTX 3090, and nothing is uploaded.',
-      'Two rounds, and one scoring method I had to throw out along the way.',
+      'Below are five sentences from one of my livestreams, each read twice: once by me, once by the clone saying the same words. See if you can tell which is which.',
     ],
     blocks: [
+      {
+        // The clone read the exact words Jay said on the stream, prompted from a
+        // different clip of that stream. Pairs where the two readings differ in
+        // length by more than half a second were left out, since length alone
+        // would give them away.
+        kind: 'realOrClone',
+        source: { label: 'Fireside Dev Hang with Erick from Mesh, Jan 7 2026', href: 'https://www.youtube.com/watch?v=MAeO80EgMjQ' },
+        rounds: [
+          {
+            text: "Nice. So I say we share that in the chat and see how high we can get this up. Post it on Twitter, share with your friends, see how high we can get this counter.",
+            a: '/audio/voice-clone/round-1-a.mp3',
+            b: '/audio/voice-clone/round-1-b.mp3',
+            real: 'b',
+          },
+          {
+            text: "So those kind of games are perfect for, you know, Midnight, what our offering is: keeping some state private and trying to find out what that secret is.",
+            a: '/audio/voice-clone/round-2-a.mp3',
+            b: '/audio/voice-clone/round-2-b.mp3',
+            real: 'a',
+          },
+          {
+            text: "…who to trust, how do you work with people, form alliances and partnerships, and some of that may involve revealing some private data. So maybe…",
+            a: '/audio/voice-clone/round-3-a.mp3',
+            b: '/audio/voice-clone/round-3-b.mp3',
+            real: 'b',
+          },
+          {
+            text: "So, the first is this local and private state machines. So a lot of the player's data is being stored locally, they're gathering resources, and in a lot of cases they want to hide their resources.",
+            a: '/audio/voice-clone/round-4-a.mp3',
+            b: '/audio/voice-clone/round-4-b.mp3',
+            real: 'a',
+          },
+          {
+            text: "Nice. So that's the other thing to consider while you're building. If you're running into issues in PreviewNet, go through the starter template, look at the undeployed network and how to get started there. There you can fund your wallet, you can compile your contracts, start processing and test out everything you need there.",
+            a: '/audio/voice-clone/round-5-a.mp3',
+            b: '/audio/voice-clone/round-5-b.mp3',
+            real: 'a',
+          },
+        ],
+      },
       {
         kind: 'image',
         src: '/images/voice-clone.png',
