@@ -1,0 +1,49 @@
+{
+  "$comment": "Where scripts/sync.mjs looks for new work. 'mine: true' means everything published there is Jay's. 'mine: false' is a shared channel or blog: an item is drafted only when its text names Jay, and anything else recent is listed in the report as possibly his, so he can add it with --add. 'section' names the '// @sync:<section>' marker in entries.ts that new entries go under.",
+  "names": ["Jay Albert", "Jonathan Albert"],
+  "sources": [
+    {
+      "id": "medium",
+      "type": "rss",
+      "url": "https://medium.com/feed/@jonathan-albert",
+      "mine": true,
+      "section": "writing",
+      "defaults": { "medium": "writing", "practices": ["Writing & Research"], "domains": [] }
+    },
+    {
+      "id": "devto",
+      "type": "devto",
+      "username": "jay_albert_2a00c1d45c9b39",
+      "mine": true,
+      "section": "writing",
+      "defaults": { "medium": "writing", "practices": ["Writing & Research"], "domains": [] }
+    },
+    {
+      "id": "midnight-youtube",
+      "type": "youtube",
+      "channelId": "UCy3oZ64F3FOtjZ5sZGQNgkA",
+      "mine": false,
+      "section": "midnight",
+      "defaults": {
+        "medium": "stream",
+        "practices": ["Developer Relations"],
+        "domains": ["Blockchain & Web3"],
+        "org": "Midnight"
+      }
+    },
+    {
+      "id": "midnight-blog",
+      "type": "rss",
+      "url": "https://midnight.network/blog/rss.xml",
+      "hosts": ["midnight.network", "docs.midnight.network"],
+      "mine": false,
+      "section": "writing",
+      "defaults": {
+        "medium": "writing",
+        "practices": ["Writing & Research"],
+        "domains": ["Blockchain & Web3"],
+        "org": "Midnight"
+      }
+    }
+  ]
+}
