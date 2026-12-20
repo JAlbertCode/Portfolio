@@ -35,6 +35,53 @@ export interface Writeup {
 }
 
 export const writeups: Writeup[] = [
+  /* ------------------------------------------------------------------ 2026 */
+  {
+    // Drafted from voice-lab/README.md. Every figure is from that file.
+    slug: 'voice-clone',
+    heading: 'Cloning my own voice, locally',
+    needsRewrite: true,
+    body: [
+      'I wanted my own voice for demo videos, and later podcasts, without sending recordings of it to a cloud service. So everything here runs on one PC with an RTX 3090, and nothing is uploaded.',
+      'Two rounds, and one scoring method I had to throw out along the way.',
+    ],
+    blocks: [
+      {
+        kind: 'image',
+        src: '/images/voice-clone.png',
+        alt: 'Mel spectrograms of Jay speaking, above, and the clone speaking, below',
+        caption: 'My real voice above, the clone below, each saying a different sentence.',
+      },
+      {
+        kind: 'section',
+        title: 'Round 1: which open model clones best',
+        body: [
+          'Three open-weight models (Qwen3-TTS, VoxCPM2 and Chatterbox) each cloned me from a single 12-second clip of a livestream, then read the same lines.',
+          'To score them I compared each take against a different real clip of me that the models never heard, using a speaker-verification model (ECAPA-TDNN). Two real clips of me score 0.741 against each other, and someone else scores 0.216. Qwen3-TTS reached 0.752.',
+          'The useful lesson was Chatterbox: it scored highest against the clip it copied and lowest against the one it did not. It was cloning the recording, the mic and the room, more than the voice.',
+        ],
+      },
+      {
+        kind: 'section',
+        title: 'Round 2: a dataset from this portfolio',
+        bullets: [
+          'Downloaded the audio of 34 talks and streams linked from this site, about 30 hours.',
+          'Kept only the speech that matches my voiceprint, so co-hosts and guests drop out.',
+          'Transcribed every clip twice and dropped any where the transcripts disagreed.',
+          'Result: 122 minutes, 783 clips, from 32 videos.',
+          'Fine-tuned VoxCPM2 with a LoRA on it, about 85 minutes on the 3090.',
+        ],
+      },
+      {
+        kind: 'section',
+        title: 'What actually worked',
+        body: [
+          'The fine-tune lost. The biggest jump came from a clean, recent reference clip with no fine-tuning at all. With it, the clone scores 0.686 against a voiceprint where my own real speech from other episodes scores 0.689.',
+          'At that point the metric stops being able to rank anything. What is left is delivery: the clones talk 8 to 23 percent slower than I do, and most are flatter. Those differences are for an ear to judge, not a score, so every take that goes into a video is still picked by listening.',
+        ],
+      },
+    ],
+  },
   /* ------------------------------------------------------------------ 2023+ */
   {
     slug: 'lilypad-frontend',
