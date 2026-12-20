@@ -209,7 +209,8 @@ export default function RealOrClone({
               </a>
             </span>
           ))}
-          . Both readings are set to the same loudness; nothing else about mine is changed.
+          . The clone plays in the same room: that stream&apos;s own background noise, a matching echo, and the same audio
+          compression. Both are set to the same loudness; mine is otherwise unchanged.
         </p>
       ) : null}
     </section>
