@@ -14,6 +14,25 @@ import type { Entry } from './types'
  * taxonomy.ts; `tech` is free text and never becomes a filter.
  */
 export const entries: Entry[] = [
+  // @sync:new  scripts/sync.mjs puts drafts with no other section here
+  // From voice-lab's README: the numbers are its measurements, the dataset is
+  // the YouTube videos this site links to. No samples or weights are published.
+  {
+    slug: 'voice-clone',
+    title: 'Cloning my own voice, locally',
+    summary:
+      'A voice clone for demo voiceovers, built and run on one PC. Trained on two hours of my speech pulled from the videos on this site, then scored against my real voice.',
+    date: '2026-12-18',
+    medium: 'build',
+    practices: ['Engineering'],
+    domains: ['AI'],
+    tech: ['VoxCPM2', 'Qwen3-TTS', 'Chatterbox', 'LoRA', 'Whisper', 'ECAPA-TDNN', 'PyTorch'],
+    cover: {
+      src: '/images/voice-clone.png',
+      alt: 'Spectrograms of Jay speaking, above, and the clone speaking, below',
+    },
+    detail: 'voice-clone',
+  },
   // ------------------------------------------------------------------- 2025
   {
     slug: 'prompt2flow',
@@ -876,6 +895,37 @@ export const entries: Entry[] = [
   //
   // No cover. Their only published thumbnails live on YouTube's CDN, and
   // hotlinking those is what put a broken image on the home page.
+  // @sync:midnight
+  // Jay's segment runs 1:29:39 to 1:30:55, found by matching his voiceprint
+  // against the recording and confirmed by the host introducing him by name.
+  {
+    slug: 'token2049-privacy-pitched',
+    title: 'Midnight @ TOKEN2049: Privacy Pitched at Midnight Cafe',
+    summary:
+      'Introduced Shadow Labz, a Build Club team I worked with from idea to mainnet: private DAO voting that can still be verified in public. The room then voted live on Midnight mainnet.',
+    date: '2026-10-08',
+    medium: 'talk',
+    practices: ['Developer Relations'],
+    domains: ['Blockchain & Web3'],
+    cover: { src: '/images/token2049-privacy-pitched.jpg', alt: 'Midnight @ TOKEN2049: Privacy Pitched at Midnight Cafe' },
+    href: 'https://www.youtube.com/watch?v=00tXIv1X-xw&t=5379',
+    org: 'Shadow Labz',
+  },
+  // The description names Jay, as Solutions Engineer, alongside Karmel
+  // Elshinnawi, Director of Product.
+  {
+    slug: 'after-midnight-ep-01-ledger-9',
+    title: 'After Midnight, Ep. 01: Ledger 9 Network Updates',
+    summary:
+      "The first episode of Midnight's biweekly livestream, breaking down the Ledger 9 mainnet upgrade with Karmel Elshinnawi: native ECDSA and Keccak-256 support, contract-to-contract execution, and what better composability means for builders.",
+    date: '2026-11-12',
+    medium: 'stream',
+    practices: ['Developer Relations'],
+    domains: ['Blockchain & Web3'],
+    cover: { src: '/images/after-midnight-ep-01-ledger-9.jpg', alt: 'After Midnight, Ep. 01: Ledger 9 Network Updates' },
+    href: 'https://www.youtube.com/watch?v=q--UXHXal-w&t=598s',
+    org: 'Midnight',
+  },
   {
     slug: 'fireside-2026-08-26',
     title: 'Fireside Dev Hang: Build Club Demos and a New Partner Sprint',
@@ -1161,6 +1211,7 @@ export const entries: Entry[] = [
   // The cover is the whole room mid-session, and the video is the event
   // recap, cut down from the 267 MB master to 39 MB of h264. It plays on
   // click; the grid never autoplays it.
+  // @sync:writing
   {
     slug: 'hack-buenos-aires',
     title: 'Hack Buenos Aires',
