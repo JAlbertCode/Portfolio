@@ -53,7 +53,9 @@ export const writeups: Writeup[] = [
         // The clone read the exact words Jay said on each stream, prompted from a
         // different clip of that same stream. From every clean take, these five
         // came closest to his real reading on voice, pace, pitch movement and
-        // texture, with lengths within about 6% of his.
+        // texture, with lengths within about 6% of his. Each clone reading is then
+        // put in the stream's room: its background noise from gaps near the clip,
+        // a short reverb fitted to the real clip, and one Opus round trip.
         kind: 'realOrClone',
         sources: [
           { label: 'Fireside Dev Hang, Nov 12 2025', href: 'https://www.youtube.com/watch?v=VkVqXjESaww' },
