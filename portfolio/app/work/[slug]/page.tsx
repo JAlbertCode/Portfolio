@@ -97,7 +97,7 @@ function BlockView({ block }: { block: Block }) {
         </figure>
       )
     case 'realOrClone':
-      return <RealOrClone rounds={block.rounds} source={block.source} />
+      return <RealOrClone rounds={block.rounds} sources={block.sources} />
     case 'section':
       return (
         <section className="mt-12">
