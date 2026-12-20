@@ -23,10 +23,10 @@ type Side = 'a' | 'b'
  */
 export default function RealOrClone({
   rounds,
-  source,
+  sources = [],
 }: {
   rounds: Round[]
-  source?: { label: string; href: string }
+  sources?: { label: string; href: string }[]
 }) {
   const [index, setIndex] = useState(0)
   const [picks, setPicks] = useState<(Side | null)[]>(() => rounds.map(() => null))
@@ -198,12 +198,17 @@ export default function RealOrClone({
         </>
       )}
 
-      {source ? (
+      {sources.length ? (
         <p className="mt-6 text-xs text-faint">
           Real readings from{' '}
-          <a href={source.href} className="underline decoration-line-strong underline-offset-2 hover:text-accent">
-            {source.label}
-          </a>
+          {sources.map((s, i) => (
+            <span key={s.href}>
+              {i ? (i === sources.length - 1 ? ' and ' : ', ') : null}
+              <a href={s.href} className="underline decoration-line-strong underline-offset-2 hover:text-accent">
+                {s.label}
+              </a>
+            </span>
+          ))}
           . Both readings are set to the same loudness; nothing else about mine is changed.
         </p>
       ) : null}

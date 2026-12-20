@@ -21,7 +21,7 @@ export type Block =
   | { kind: 'embed'; src: string; title: string; ratio?: 'video' | 'page' }
   | { kind: 'links'; title?: string; items: Array<{ label: string; href: string }> }
   | { kind: 'section'; title: string; body?: string[]; bullets?: string[]; ordered?: boolean }
-  | { kind: 'realOrClone'; rounds: Round[]; source?: { label: string; href: string } }
+  | { kind: 'realOrClone'; rounds: Round[]; sources?: { label: string; href: string }[] }
 
 export interface Writeup {
   /** Matches Entry.detail. */
@@ -46,37 +46,40 @@ export const writeups: Writeup[] = [
     needsRewrite: true,
     body: [
       'I wanted my own voice for demo videos, and later podcasts, without sending recordings of it to a cloud service. So everything here runs on one PC with an RTX 3090, and nothing is uploaded.',
-      'Below are five sentences from one of my livestreams, each read twice: once by me, once by the clone saying the same words. See if you can tell which is which.',
+      'Below are five sentences from my livestreams, each read twice: once by me, once by the clone saying the same words. See if you can tell which is which.',
     ],
     blocks: [
       {
-        // The clone read the exact words Jay said on the stream, prompted from a
-        // different clip of that stream. Pairs where the two readings differ in
-        // length by more than half a second were left out, since length alone
-        // would give them away.
+        // The clone read the exact words Jay said on each stream, prompted from a
+        // different clip of that same stream. From every clean take, these five
+        // came closest to his real reading on voice, pace, pitch movement and
+        // texture, with lengths within about 6% of his.
         kind: 'realOrClone',
-        source: { label: 'Fireside Dev Hang with Erick from Mesh, Jan 7 2026', href: 'https://www.youtube.com/watch?v=MAeO80EgMjQ' },
+        sources: [
+          { label: 'Fireside Dev Hang, Nov 12 2025', href: 'https://www.youtube.com/watch?v=VkVqXjESaww' },
+          { label: 'Fireside Dev Hang, Jan 7 2026', href: 'https://www.youtube.com/watch?v=MAeO80EgMjQ' },
+        ],
         rounds: [
           {
-            text: "Nice. So I say we share that in the chat and see how high we can get this up. Post it on Twitter, share with your friends, see how high we can get this counter.",
+            text: "So, the first is this local and private state machines. So a lot of the player's data is being stored locally, they're gathering resources, and in a lot of cases they want to hide their resources.",
             a: '/audio/voice-clone/round-1-a.mp3',
             b: '/audio/voice-clone/round-1-b.mp3',
             real: 'b',
           },
           {
-            text: "So those kind of games are perfect for, you know, Midnight, what our offering is: keeping some state private and trying to find out what that secret is.",
+            text: "You know, do whatever you want with that wallet. So no, it's not typically normal for you to be adding the wallet address multiple times, but I'm breaking this into separate different modules that exist as their own pieces of content. So that's why I'm doing it this way.",
             a: '/audio/voice-clone/round-2-a.mp3',
             b: '/audio/voice-clone/round-2-b.mp3',
-            real: 'a',
+            real: 'b',
           },
           {
-            text: "…who to trust, how do you work with people, form alliances and partnerships, and some of that may involve revealing some private data. So maybe…",
+            text: "And even in the case of blockchain games where it's not locked within the video games, you can create your own interfaces, you can create third-party marketplaces to sell these items.",
             a: '/audio/voice-clone/round-3-a.mp3',
             b: '/audio/voice-clone/round-3-b.mp3',
             real: 'b',
           },
           {
-            text: "So, the first is this local and private state machines. So a lot of the player's data is being stored locally, they're gathering resources, and in a lot of cases they want to hide their resources.",
+            text: "And I've been using kind of some of our explorers from our devs actually to test some of this out. So we see our contracts deployed. Here's our contract address. This is our transaction hash.",
             a: '/audio/voice-clone/round-4-a.mp3',
             b: '/audio/voice-clone/round-4-b.mp3',
             real: 'a',
