@@ -1,3 +1,4 @@
+import RealOrClone from '@/components/RealOrClone'
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -95,6 +96,8 @@ function BlockView({ block }: { block: Block }) {
           />
         </figure>
       )
+    case 'realOrClone':
+      return <RealOrClone rounds={block.rounds} source={block.source} />
     case 'section':
       return (
         <section className="mt-12">
