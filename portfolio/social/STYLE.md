@@ -27,8 +27,8 @@
 
 ## Lifecycle of a draft
 
-Each `social/<slug>.md` has a `status` field:
+Each `social/drafts/<slug>.md` stays on my machine (the folder is gitignored) and has a `status` field:
 
-1. `draft`: written by `scripts/social.mjs` and reviewed in the sync PR. Edit the text freely.
+1. `draft`: written by `scripts/social.mjs` for review. Edit the text freely.
 2. `approved`: you set this when the wording is right.
 3. `queued`: set once the posts are in Buffer as drafts. Nothing publishes until you schedule them in Buffer.

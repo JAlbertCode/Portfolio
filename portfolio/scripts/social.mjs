@@ -1,12 +1,12 @@
 /**
  * Draft social posts that promote portfolio entries.
  *
- * For each entry it writes social/<slug>.md with one post each for X, Threads
+ * For each entry it writes social/drafts/<slug>.md with one post each for X, Threads
  * and LinkedIn, in the voice described in social/STYLE.md. The text is written
  * by the Claude CLI (`claude -p`) from the entry and its write-up, and nothing
  * else, so a post cannot claim more than the site does.
  *
- * Nothing is posted from here. Drafts are reviewed in the PR. Once a file's
+ * Nothing is posted from here, and drafts are gitignored. Once a file's
  * status is `approved`, the posts go to Buffer as drafts, and you schedule them
  * there. See social/STYLE.md.
  *
@@ -24,6 +24,7 @@ import { dirname, join } from 'node:path'
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const SOCIAL = join(ROOT, 'social')
+const DRAFTS = join(SOCIAL, 'drafts')
 const SITE_URL = (await readFile(join(ROOT, 'lib/site.ts'), 'utf8')).match(/url: '([^']+)'/)?.[1]
 
 const argv = process.argv.slice(2)
@@ -54,11 +55,11 @@ function claude(prompt) {
   return r.stdout
 }
 
-await mkdir(SOCIAL, { recursive: true })
+await mkdir(DRAFTS, { recursive: true })
 let failed = 0
 
 for (const slug of slugs) {
-  const out = join(SOCIAL, `${slug}.md`)
+  const out = join(DRAFTS, `${slug}.md`)
   if (!FORCE) {
     try {
       await access(out)
@@ -122,7 +123,7 @@ ${posts.threads.trim()}
 ${posts.linkedin.trim()}
 `,
   )
-  console.log(`${slug}: drafted social/${slug}.md`)
+  console.log(`${slug}: drafted social/drafts/${slug}.md`)
 }
 
 process.exit(failed ? 1 : 0)
