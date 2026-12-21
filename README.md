@@ -2,8 +2,6 @@
 
 The source for [jonathan-albert.com](https://jonathan-albert.com): the things I've built, talks and streams I've given, and articles I've written, all in one filterable list.
 
-[![Link check](https://github.com/JAlbertCode/Portfolio-V2/actions/workflows/link-check.yml/badge.svg)](https://github.com/JAlbertCode/Portfolio-V2/actions/workflows/link-check.yml)
-
 Built with Next.js (App Router), React, TypeScript and Tailwind CSS, and deployed on Vercel.
 
 ## Run it locally
