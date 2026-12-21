@@ -80,7 +80,7 @@ PHOTO_SATURATION = 1.0
 
 # Too small or too empty for any treatment to rescue. These render as a
 # typographic tile in the app instead, which is honest and stays sharp.
-UNUSABLE = {'mix3d.png', 'ethdenver-workshop.avif'}
+UNUSABLE = {'mix3d.png'}
 
 
 def trim(im):

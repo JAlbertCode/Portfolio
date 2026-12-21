@@ -19,7 +19,7 @@ export default function ServicesSection() {
         and gets quoted, with no call in it. It also restated the three buttons
         underneath, which each already name exactly what starts the engagement.
       */}
-      <h2 className="font-display text-2xl text-text sm:text-3xl">Services</h2>
+      <h1 className="font-display text-2xl text-text sm:text-3xl">Services</h1>
 
       <div className="mt-8 grid items-stretch gap-5 lg:grid-cols-3">
         {services.map((service, i) => (

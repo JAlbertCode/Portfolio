@@ -26,7 +26,7 @@ const URL = `https://api.github.com/search/issues?q=${encodeURIComponent(QUERY)}
 const res = await fetch(URL, {
   headers: {
     accept: 'application/vnd.github+json',
-    'user-agent': 'jonathanalbert.com-build',
+    'user-agent': 'jonathan-albert.com-build',
     ...(process.env.GITHUB_TOKEN ? { authorization: `Bearer ${process.env.GITHUB_TOKEN}` } : {}),
   },
 })

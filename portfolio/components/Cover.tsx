@@ -37,6 +37,13 @@ export default function Cover({
   // the thing Jay cut for this site and the href is where the work lives.
   const embed = cover.video ? null : youtubeId(entry.href)
   const playable = Boolean(cover.video || embed)
+  // A stream that starts part of the way in says so on the poster, so the
+  // jump into the middle of a conversation is expected rather than confusing.
+  const start = embed ? youtubeStart(entry.href) : 0
+  const clock = (t: number) =>
+    t >= 3600
+      ? `${Math.floor(t / 3600)}:${String(Math.floor((t % 3600) / 60)).padStart(2, '0')}:${String(t % 60).padStart(2, '0')}`
+      : `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`
 
   if (playable && playing) {
     return (
@@ -118,9 +125,14 @@ export default function Cover({
             <svg width="12" height="14" viewBox="0 0 12 14" fill="currentColor" aria-hidden="true">
               <path d="M0 0v14l12-7z" />
             </svg>
-            {cover.video ? 'Play clip' : 'Watch here'}
+            {cover.video ? 'Play clip' : start > 0 ? `Watch from ${clock(start)}` : 'Watch here'}
           </span>
         </button>
+      ) : null}
+      {start > 0 ? (
+        <span className="pointer-events-none absolute bottom-1.5 right-1.5 rounded bg-black/80 px-1.5 py-0.5 font-mono text-[11px] leading-4 text-white">
+          From {clock(start)}
+        </span>
       ) : null}
     </div>
   )
