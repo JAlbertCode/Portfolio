@@ -1225,7 +1225,7 @@ export const entries: Entry[] = [
     domains: ['Blockchain & Web3', 'Developer Tools'],
     tech: ['Compact', 'Midnight'],
     cover: {
-      src: '/images/hack-buenos-aires-room.png',
+      src: '/images/hack-buenos-aires-room.jpg',
       alt: 'The main room at Hack Buenos Aires from the back, a talk on the stage screen and the tables full under the hexagon ceiling',
       video: '/videos/hack-buenos-aires.mp4',
     },
