@@ -18,7 +18,7 @@ export default function AboutSection() {
 
   return (
     <section id="about" className="scroll-mt-20 pt-14 sm:pt-20">
-      <h2 className="font-display text-2xl text-text sm:text-3xl">About</h2>
+      <h1 className="font-display text-2xl text-text sm:text-3xl">About</h1>
 
       <div className="prose-body mt-4 max-w-[62ch]">
         {site.intro.map((p) => (

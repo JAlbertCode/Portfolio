@@ -1,3 +1,5 @@
+import type { Round } from '@/components/RealOrClone'
+
 /**
  * Long-form write-ups for entries that have one.
  *
@@ -19,6 +21,7 @@ export type Block =
   | { kind: 'embed'; src: string; title: string; ratio?: 'video' | 'page' }
   | { kind: 'links'; title?: string; items: Array<{ label: string; href: string }> }
   | { kind: 'section'; title: string; body?: string[]; bullets?: string[]; ordered?: boolean }
+  | { kind: 'realOrClone'; rounds: Round[]; sources?: { label: string; href: string }[] }
 
 export interface Writeup {
   /** Matches Entry.detail. */
@@ -35,6 +38,99 @@ export interface Writeup {
 }
 
 export const writeups: Writeup[] = [
+  /* ------------------------------------------------------------------ 2026 */
+  {
+    // Drafted from voice-lab/README.md. Every figure is from that file.
+    slug: 'voice-clone',
+    heading: 'Cloning my own voice, locally',
+    needsRewrite: true,
+    body: [
+      'I wanted my own voice for demo videos, and later podcasts, without sending recordings of it to a cloud service. So everything here runs on one PC with an RTX 3090, and nothing is uploaded.',
+      'Below are five sentences from my livestreams, each read twice: once by me, once by the clone saying the same words. I picked the five where the clone came closest. See if you can tell which is which.',
+    ],
+    blocks: [
+      {
+        // The clone read the exact words Jay said on each stream, prompted from a
+        // different clip of that same stream. From every clean take, these five
+        // came closest to his real reading on voice, pace, pitch movement and
+        // texture, with lengths within about 6% of his. Each clone reading then
+        // gets what the stream did to his voice: a light reverb and a 24 kbps
+        // Opus (VoIP) pass, then the 128 kbps Opus of the upload. No noise is
+        // added: the real clips are quiet between words.
+        kind: 'realOrClone',
+        sources: [
+          { label: 'Fireside Dev Hang, Nov 12 2025', href: 'https://www.youtube.com/watch?v=VkVqXjESaww' },
+          { label: 'Fireside Dev Hang, Jan 7 2026', href: 'https://www.youtube.com/watch?v=MAeO80EgMjQ' },
+        ],
+        rounds: [
+          {
+            text: "So, the first is this local and private state machines. So a lot of the player's data is being stored locally, they're gathering resources, and in a lot of cases they want to hide their resources.",
+            a: '/audio/voice-clone/round-1-a.mp3',
+            b: '/audio/voice-clone/round-1-b.mp3',
+            real: 'b',
+          },
+          {
+            text: "You know, do whatever you want with that wallet. So no, it's not typically normal for you to be adding the wallet address multiple times, but I'm breaking this into separate different modules that exist as their own pieces of content. So that's why I'm doing it this way.",
+            a: '/audio/voice-clone/round-2-a.mp3',
+            b: '/audio/voice-clone/round-2-b.mp3',
+            real: 'b',
+          },
+          {
+            text: "And even in the case of blockchain games where it's not locked within the video games, you can create your own interfaces, you can create third-party marketplaces to sell these items.",
+            a: '/audio/voice-clone/round-3-a.mp3',
+            b: '/audio/voice-clone/round-3-b.mp3',
+            real: 'b',
+          },
+          {
+            text: "And I've been using kind of some of our explorers from our devs actually to test some of this out. So we see our contracts deployed. Here's our contract address. This is our transaction hash.",
+            a: '/audio/voice-clone/round-4-a.mp3',
+            b: '/audio/voice-clone/round-4-b.mp3',
+            real: 'a',
+          },
+          {
+            text: "Nice. So that's the other thing to consider while you're building. If you're running into issues in PreviewNet, go through the starter template, look at the undeployed network and how to get started there. There you can fund your wallet, you can compile your contracts, start processing and test out everything you need there.",
+            a: '/audio/voice-clone/round-5-a.mp3',
+            b: '/audio/voice-clone/round-5-b.mp3',
+            real: 'a',
+          },
+        ],
+      },
+      {
+        kind: 'image',
+        src: '/images/voice-clone.png',
+        alt: 'Mel spectrograms of Jay speaking, above, and the clone speaking, below',
+        caption: 'My real voice above, the clone below, each saying a different sentence.',
+      },
+      {
+        kind: 'section',
+        title: 'Round 1: which open model clones best',
+        body: [
+          'Three open-weight models (Qwen3-TTS, VoxCPM2 and Chatterbox) each cloned me from a single 12-second clip of a livestream, then read the same lines.',
+          'To score them I compared each take against a different real clip of me that the models never heard, using a speaker-verification model (ECAPA-TDNN). Two real clips of me score 0.741 against each other, and someone else scores 0.216. Qwen3-TTS reached 0.752.',
+          'The useful lesson was Chatterbox: it scored highest against the clip it copied and lowest against the one it did not. It was cloning the recording, the mic and the room, more than the voice.',
+        ],
+      },
+      {
+        kind: 'section',
+        title: 'Round 2: a dataset from this portfolio',
+        bullets: [
+          'Downloaded the audio of 34 talks and streams linked from this site, about 30 hours.',
+          'Kept only the speech that matches my voiceprint, so co-hosts and guests drop out.',
+          'Transcribed every clip twice and dropped any where the transcripts disagreed.',
+          'Result: 122 minutes, 783 clips, from 32 videos.',
+          'Fine-tuned VoxCPM2 with a LoRA on it, about 85 minutes on the 3090.',
+        ],
+      },
+      {
+        kind: 'section',
+        title: 'What actually worked',
+        body: [
+          'The fine-tune lost. The biggest jump came from a clean, recent reference clip with no fine-tuning at all, and that is the version you hear above.',
+          'I also stopped trusting that round\'s similarity scores. The episode I had held back to score against turned out to be a low-quality call recording, which skewed them. What was left to fix was delivery: in that round the clones talked 8 to 23 percent slower than I do, and most were flatter. That is for an ear to judge, so every take that goes into a video is still picked by listening.',
+        ],
+      },
+    ],
+  },
   /* ------------------------------------------------------------------ 2023+ */
   {
     slug: 'lilypad-frontend',

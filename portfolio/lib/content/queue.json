@@ -1,0 +1,11 @@
+{
+  "$comment": "Links waiting for the next sync. Add with: npm run sync -- --add <url> [--note \"what I did\"]. 'ignored' is links the report should stop offering as possibly yours.",
+  "items": [],
+  "ignored": [
+    "https://www.youtube.com/watch?v=VvTz3xltlas",
+    "https://www.youtube.com/watch?v=CuMDUWgoEXY",
+    "https://www.youtube.com/watch?v=slLI0f8HD0I",
+    "https://www.youtube.com/watch?v=OefO_n6zsWs",
+    "https://www.youtube.com/watch?v=CAA8b0HFjnU"
+  ]
+}
