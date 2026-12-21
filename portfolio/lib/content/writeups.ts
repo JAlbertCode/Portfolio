@@ -46,7 +46,7 @@ export const writeups: Writeup[] = [
     needsRewrite: true,
     body: [
       'I wanted my own voice for demo videos, and later podcasts, without sending recordings of it to a cloud service. So everything here runs on one PC with an RTX 3090, and nothing is uploaded.',
-      'Below are five sentences from my livestreams, each read twice: once by me, once by the clone saying the same words. See if you can tell which is which.',
+      'Below are five sentences from my livestreams, each read twice: once by me, once by the clone saying the same words. I picked the five where the clone came closest. See if you can tell which is which.',
     ],
     blocks: [
       {
@@ -125,8 +125,8 @@ export const writeups: Writeup[] = [
         kind: 'section',
         title: 'What actually worked',
         body: [
-          'The fine-tune lost. The biggest jump came from a clean, recent reference clip with no fine-tuning at all. With it, the clone scores 0.686 against a voiceprint where my own real speech from other episodes scores 0.689.',
-          'At that point the metric stops being able to rank anything. What is left is delivery: the clones talk 8 to 23 percent slower than I do, and most are flatter. Those differences are for an ear to judge, not a score, so every take that goes into a video is still picked by listening.',
+          'The fine-tune lost. The biggest jump came from a clean, recent reference clip with no fine-tuning at all, and that is the version you hear above.',
+          'I also stopped trusting that round\'s similarity scores. The episode I had held back to score against turned out to be a low-quality call recording, which skewed them. What was left to fix was delivery: in that round the clones talked 8 to 23 percent slower than I do, and most were flatter. That is for an ear to judge, so every take that goes into a video is still picked by listening.',
         ],
       },
     ],

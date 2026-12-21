@@ -28,7 +28,7 @@
 import { readFile, writeFile, readdir } from 'node:fs/promises'
 import { execFileSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
-import { dirname, join } from 'node:path'
+import { dirname, join, parse, relative } from 'node:path'
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const ENTRIES = join(ROOT, 'lib/content/entries.ts')
@@ -180,6 +180,18 @@ function isoDay(s) {
   if (/^\d{4}-\d{2}-\d{2}/.test(s)) return s.slice(0, 10)
   const d = new Date(s)
   return isNaN(d) ? '' : d.toISOString().slice(0, 10)
+}
+
+/** Files in public/ whose name appears nowhere in the site's source. */
+async function unusedAssets() {
+  const files = async (dir) =>
+    (await readdir(join(ROOT, dir), { recursive: true, withFileTypes: true }))
+      .filter((f) => f.isFile())
+      .map((f) => join(f.parentPath, f.name))
+  const code = (await Promise.all(['app', 'components', 'lib'].map(files))).flat()
+  const text = (await Promise.all(code.map((f) => readFile(f, 'utf8')))).join('\n')
+  // Compared without the extension: covers are looked up by their image's name.
+  return (await files('public')).filter((f) => !text.includes(parse(f).name)).map((f) => relative(join(ROOT, 'public'), f))
 }
 
 // ------------------------------------------------------------------ readers
@@ -379,6 +391,12 @@ if (maybe.length) {
 if (problems.length) {
   report.push('\n## Could not check')
   report.push(problems.map((p) => `- ${p}`).join('\n'))
+}
+const unused = await unusedAssets()
+if (unused.length) {
+  report.push(`\n## Unused files (${unused.length})`)
+  report.push('Nothing on the site mentions these. Delete them if they are left over.\n')
+  report.push(unused.map((f) => `- public/${f}`).join('\n'))
 }
 const reportText = report.join('\n')
 console.log(reportText)

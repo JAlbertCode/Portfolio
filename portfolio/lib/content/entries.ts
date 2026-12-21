@@ -22,7 +22,7 @@ export const entries: Entry[] = [
     slug: 'voice-clone',
     title: 'Cloning my own voice, locally',
     summary:
-      'A voice clone for demo voiceovers, built and run on one PC. Trained on two hours of my speech pulled from the videos on this site, then scored against my real voice.',
+      'A voice clone for demo voiceovers, built and run on one PC from short clips of my livestreams. Listen to five sentences, each read by me and by the clone, and see if you can tell which is which.',
     date: '2026-12-18',
     medium: 'build',
     practices: ['Engineering'],

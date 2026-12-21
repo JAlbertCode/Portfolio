@@ -19,3 +19,7 @@ scripts/.refs.json
 
 # V2 files V3 replaced. Safe to delete this folder.
 _v2-removed/
+
+# written by `next dev` on every run
+/AGENTS.md
+/CLAUDE.md
