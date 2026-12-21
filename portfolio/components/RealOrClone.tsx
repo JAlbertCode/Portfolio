@@ -14,9 +14,22 @@ export interface Round {
 
 type Side = 'a' | 'b'
 
+/** The rounds in a random order, each with its two readings on random sides. */
+function shuffle(rounds: Round[]): Round[] {
+  const deck = rounds.map((r): Round =>
+    Math.random() < 0.5 ? r : { ...r, a: r.b, b: r.a, real: r.real === 'a' ? 'b' : 'a' },
+  )
+  for (let i = deck.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1))
+    ;[deck[i], deck[j]] = [deck[j], deck[i]]
+  }
+  return deck
+}
+
 /**
  * A blind test: two readings of the same sentence, one real, one cloned. The
  * visitor picks the real one, sees the answer, and gets a score at the end.
+ * The order and the sides are shuffled on every visit and every replay.
  *
  * Audio is fetched only when a button is pressed (preload="none"), so the page
  * costs nothing for anyone who scrolls past. Only one reading plays at a time.
@@ -28,16 +41,21 @@ export default function RealOrClone({
   rounds: Round[]
   sources?: { label: string; href: string }[]
 }) {
+  // The server renders the given order. Shuffling waits for the browser, so the
+  // first client render matches that HTML.
+  const [deck, setDeck] = useState(rounds)
+  useEffect(() => setDeck(shuffle(rounds)), [rounds])
+
   const [index, setIndex] = useState(0)
   const [picks, setPicks] = useState<(Side | null)[]>(() => rounds.map(() => null))
   const [playing, setPlaying] = useState<Side | null>(null)
   const [progress, setProgress] = useState({ a: 0, b: 0 })
   const audio = { a: useRef<HTMLAudioElement>(null), b: useRef<HTMLAudioElement>(null) }
 
-  const done = index >= rounds.length
-  const round = rounds[Math.min(index, rounds.length - 1)]
+  const done = index >= deck.length
+  const round = deck[Math.min(index, deck.length - 1)]
   const pick = picks[index] ?? null
-  const score = picks.filter((p, i) => p && p === rounds[i].real).length
+  const score = picks.filter((p, i) => p && p === deck[i].real).length
 
   function stop() {
     for (const s of ['a', 'b'] as const) {
@@ -70,6 +88,7 @@ export default function RealOrClone({
   function restart() {
     stop()
     setProgress({ a: 0, b: 0 })
+    setDeck(shuffle(rounds))
     setPicks(rounds.map(() => null))
     setIndex(0)
   }
