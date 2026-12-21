@@ -10,8 +10,8 @@ You need Node.js 20.9 or later and [Git LFS](https://git-lfs.com), which stores 
 
 ```bash
 git lfs install
-git clone https://github.com/JAlbertCode/Portfolio-V2.git
-cd Portfolio-V2/portfolio
+git clone https://github.com/JAlbertCode/Portfolio.git
+cd Portfolio/portfolio
 npm install
 npm run dev
 ```
