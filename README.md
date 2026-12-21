@@ -86,3 +86,9 @@ npm run sync -- --ignore <url>   # stop suggesting a link
 ## Link checking
 
 A [GitHub Actions workflow](.github/workflows/link-check.yml) checks the site's links every Monday and on pull requests that change the site. The weekly run keeps one issue open while anything is broken and closes it once everything works again. Sites that block automated requests are listed for a manual check instead of being marked as broken.
+
+## License
+
+The code is available under the [MIT License](LICENSE).
+
+The content is not. My writing (including the text in `portfolio/lib/`), images, videos, voice recordings, voice clone audio and documents are all rights reserved, so please don't reuse them without asking. Logos and images belonging to other people and companies remain theirs.
