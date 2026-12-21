@@ -15,7 +15,7 @@ export const site = {
   name: 'Jay Albert',
   legalName: 'Jonathan Albert',
   location: 'New York City',
-  url: 'https://jonathanalbert.com',
+  url: 'https://jonathan-albert.com',
   email: 'JonathanAlbert0115@gmail.com',
   /**
    * Where the call gets booked. Named for the job, not the vendor: this was
