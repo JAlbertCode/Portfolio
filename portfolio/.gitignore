@@ -23,3 +23,6 @@ _v2-removed/
 # written by `next dev` on every run
 /AGENTS.md
 /CLAUDE.md
+
+# unpublished post drafts
+social/drafts/

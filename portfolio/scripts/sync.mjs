@@ -443,7 +443,7 @@ if (files.length) {
 
 // ------------------------------------------------------------------- social
 
-// Promotional drafts for each new entry, reviewed in the same PR. Skipped, not
+// Promotional drafts for each new entry, kept out of the PR. Skipped, not
 // fatal, when the claude CLI is missing: the entries are still worth a PR.
 try {
   run('node', ['scripts/social.mjs', ...rendered.map((d) => d.slug)])
@@ -457,7 +457,7 @@ if (PR) {
   const git = (...a) => execFileSync('git', a, { cwd: ROOT, encoding: 'utf8' }).trim()
   const branch = `sync/${new Date().toISOString().slice(0, 10)}`
   git('switch', '-c', branch)
-  git('add', 'lib/content', 'public/images', 'public/covers', 'social')
+  git('add', 'lib/content', 'public/images', 'public/covers')
   git('commit', '-m', `Add ${rendered.map((d) => d.title).join(', ')}`)
   git('push', '-u', 'origin', branch)
   // The PR is a record of the change, written as Jay: what was added, nothing
