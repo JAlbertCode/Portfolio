@@ -49,7 +49,7 @@ export const entries: Entry[] = [
       src: '/images/mix3d-games.jpg',
       alt: 'The MIX3D logo above title art for eight of its games',
     },
-    href: 'https://madebymix3d.netlify.app/',
+    href: 'https://madebymix3d.com/',
     org: 'MIX3D',
   },
   // ------------------------------------------------------------------- 2025
