@@ -83,6 +83,8 @@ npm run sync -- --ignore <url>   # stop suggesting a link
 
 `sync:pr` needs the [GitHub CLI](https://cli.github.com), and social drafts need the [Claude CLI](https://code.claude.com/docs). Drafts are saved to `social/drafts/`, which isn't committed, and nothing is posted automatically.
 
+My games are in private repos. When one comes out, I set its row in my MIX3D Games database in Notion to Live, and sync drafts an entry from that row and the game's public page. It never reads the repos. This needs `NOTION_TOKEN` from a Notion integration that can see only that database. Without it, sync skips the games and says so.
+
 ## Link checking
 
 A [GitHub Actions workflow](.github/workflows/link-check.yml) checks the site's links every Monday and on pull requests that change the site. The weekly run keeps one issue open while anything is broken and closes it once everything works again. Sites that block automated requests are listed for a manual check instead of being marked as broken.
