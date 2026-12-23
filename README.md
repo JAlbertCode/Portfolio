@@ -83,7 +83,7 @@ npm run sync -- --ignore <url>   # stop suggesting a link
 
 `sync:pr` needs the [GitHub CLI](https://cli.github.com), and social drafts need the [Claude CLI](https://code.claude.com/docs). Drafts are saved to `social/drafts/`, which isn't committed, and nothing is posted automatically.
 
-My games are in private repos. When one comes out, I set its row in my MIX3D Games database in Notion to Live, and sync drafts an entry from that row and the game's public page. It never reads the repos. This needs `NOTION_TOKEN` from a Notion integration that can see only that database. Without it, sync skips the games and says so.
+My games are in private repos. When one comes out, I set its row in my MIX3D Games database in Notion to Live, and sync drafts an entry from that row and the game's public page. It never reads the repos. A daily check does this and opens the PR. A plain `npm run sync` skips the games.
 
 ## Link checking
 
