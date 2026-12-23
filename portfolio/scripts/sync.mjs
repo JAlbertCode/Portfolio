@@ -3,7 +3,8 @@
  *
  * Two inputs:
  *
- *   lib/content/sources.json  feeds and channels checked on every run
+ *   lib/content/sources.json  feeds and channels checked on every run, and the
+ *                             MIX3D Games database in Notion (needs NOTION_TOKEN)
  *   lib/content/queue.json    links added by hand (or by another workflow)
  *                             with --add, for work no feed will surface,
  *                             e.g. a video on a channel that doesn't name Jay
@@ -218,6 +219,41 @@ const readers = {
       date: isoDay(a.published_at),
       description: a.description ?? '',
     }))
+  },
+
+  // Jay's games live in private repos. Once one is out, its row in the MIX3D
+  // Games database is set to Live, and the entry is drafted from that row and
+  // the public game page it links to. Nothing is read from the repos.
+  async notion(src) {
+    if (!process.env.NOTION_TOKEN) throw new Error('NOTION_TOKEN is not set')
+    const res = await fetch(`https://api.notion.com/v1/data_sources/${src.dataSource}/query`, {
+      method: 'POST',
+      headers: {
+        authorization: `Bearer ${process.env.NOTION_TOKEN}`,
+        'notion-version': '2025-09-03',
+        'content-type': 'application/json',
+      },
+      body: JSON.stringify({ filter: { property: 'Status', select: { equals: 'Live' } }, page_size: 100 }),
+    })
+    if (!res.ok) throw new Error(`Notion returned ${res.status}`)
+    const text = (p) => (p?.title ?? p?.rich_text ?? []).map((t) => t.plain_text).join('').trim()
+    const items = []
+    for (const row of (await res.json()).results) {
+      const p = row.properties
+      const item = { url: p['Game page']?.url ?? '', title: text(p.Name), date: p['Went live']?.date?.start ?? '', description: text(p.Summary) }
+      if (!item.url) {
+        problems.push(`${src.id}: ${item.title} is Live but has no Game page, so it was skipped.`)
+        continue
+      }
+      // The game page has to be public, or the card would link nowhere.
+      const page = await fetch(item.url, { headers: HEADERS, redirect: 'follow' }).catch(() => null)
+      if (!page?.ok) {
+        problems.push(`${src.id}: ${item.title}'s Game page ${item.url} didn't load${page ? ` (${page.status})` : ''}, so it was skipped.`)
+        continue
+      }
+      items.push(item)
+    }
+    return items
   },
 
   async youtube(src) {

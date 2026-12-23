@@ -44,6 +44,20 @@
         "domains": ["Blockchain & Web3"],
         "org": "Midnight"
       }
+    },
+    {
+      "id": "mix3d-games",
+      "type": "notion",
+      "dataSource": "43ffe525-960f-8101-9115-000b04fc2a01",
+      "$comment": "Jay's MIX3D Games database in Notion. Only rows set to Live with a public Game page are drafted, from the row and that page alone. The games' code is in private repos and is never read. Needs NOTION_TOKEN from a Notion integration that has access to this one database.",
+      "mine": true,
+      "section": "new",
+      "defaults": {
+        "medium": "build",
+        "practices": ["Engineering", "Product & Design"],
+        "domains": ["Gaming"],
+        "org": "MIX3D"
+      }
     }
   ]
 }
