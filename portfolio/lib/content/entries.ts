@@ -34,6 +34,24 @@ export const entries: Entry[] = [
     },
     detail: 'voice-clone',
   },
+  // From the MIX3D site itself: its title, description and front page. The
+  // games' code is in private repos and isn't a source.
+  {
+    slug: 'mix3d-games',
+    title: 'MIX3D',
+    summary:
+      'My small game studio, making games for phone and browser. Eight are on the way, from a sandboarding game to a party card game, and anyone can sign up to test them first.',
+    date: '2026-12',
+    medium: 'build',
+    practices: ['Engineering', 'Product & Design'],
+    domains: ['Gaming'],
+    cover: {
+      src: '/images/mix3d-games.jpg',
+      alt: 'The MIX3D logo above title art for eight of its games',
+    },
+    href: 'https://madebymix3d.netlify.app/',
+    org: 'MIX3D',
+  },
   // ------------------------------------------------------------------- 2025
   {
     slug: 'prompt2flow',
