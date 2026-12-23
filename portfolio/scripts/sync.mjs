@@ -4,7 +4,8 @@
  * Two inputs:
  *
  *   lib/content/sources.json  feeds and channels checked on every run, and the
- *                             MIX3D Games database in Notion (needs NOTION_TOKEN)
+ *                             Live games from the MIX3D Games database in Notion,
+ *                             passed in by the daily check (MIX3D_GAMES)
  *   lib/content/queue.json    links added by hand (or by another workflow)
  *                             with --add, for work no feed will surface,
  *                             e.g. a video on a channel that doesn't name Jay
@@ -221,26 +222,20 @@ const readers = {
     }))
   },
 
-  // Jay's games live in private repos. Once one is out, its row in the MIX3D
-  // Games database is set to Live, and the entry is drafted from that row and
-  // the public game page it links to. Nothing is read from the repos.
-  async notion(src) {
-    if (!process.env.NOTION_TOKEN) throw new Error('NOTION_TOKEN is not set')
-    const res = await fetch(`https://api.notion.com/v1/data_sources/${src.dataSource}/query`, {
-      method: 'POST',
-      headers: {
-        authorization: `Bearer ${process.env.NOTION_TOKEN}`,
-        'notion-version': '2025-09-03',
-        'content-type': 'application/json',
-      },
-      body: JSON.stringify({ filter: { property: 'Status', select: { equals: 'Live' } }, page_size: 100 }),
-    })
-    if (!res.ok) throw new Error(`Notion returned ${res.status}`)
-    const text = (p) => (p?.title ?? p?.rich_text ?? []).map((t) => t.plain_text).join('').trim()
+  // Jay's games live in private repos. Once one is out, its row in his MIX3D
+  // Games database in Notion is set to Live. The daily check reads that
+  // database and passes the Live rows here as a JSON file named by
+  // MIX3D_GAMES: [{ "name", "page", "wentLive", "summary" }]. The entry is
+  // drafted from the row and the public game page. Nothing is read from the repos.
+  async games(src) {
+    if (!process.env.MIX3D_GAMES) {
+      console.log(`${src.id}: skipped, the daily check passes the Live games in MIX3D_GAMES`)
+      return []
+    }
+    const rows = JSON.parse(await readFile(process.env.MIX3D_GAMES, 'utf8'))
     const items = []
-    for (const row of (await res.json()).results) {
-      const p = row.properties
-      const item = { url: p['Game page']?.url ?? '', title: text(p.Name), date: p['Went live']?.date?.start ?? '', description: text(p.Summary) }
+    for (const row of rows) {
+      const item = { url: row.page ?? '', title: row.name ?? '', date: row.wentLive ?? '', description: row.summary ?? '' }
       if (!item.url) {
         problems.push(`${src.id}: ${item.title} is Live but has no Game page, so it was skipped.`)
         continue
