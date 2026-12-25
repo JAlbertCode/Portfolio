@@ -15,6 +15,24 @@ import type { Entry } from './types'
  */
 export const entries: Entry[] = [
   // @sync:new  scripts/sync.mjs puts drafts with no other section here
+  // From Squib's public page on madebymix3d.com and its row in the MIX3D Games
+  // database. The game's code is in a private repo and isn't a source.
+  {
+    slug: 'squib',
+    title: 'Squib',
+    summary:
+      "A feed of tiny games for your phone. Swipe to find one, beat your friends' scores, or describe an idea and turn it into a game of your own.",
+    date: '2026-12-24',
+    medium: 'build',
+    practices: ['Engineering', 'Product & Design'],
+    domains: ['Gaming'],
+    cover: {
+      src: '/images/squib.jpg',
+      alt: 'Four tiny Squib games side by side: skiing, shuffleboard, numbered balls and a waiter',
+    },
+    href: 'https://madebymix3d.com/squib/',
+    org: 'MIX3D',
+  },
   // From voice-lab's README: the numbers are its measurements, the dataset is
   // the YouTube videos this site links to. The write-up has a real-or-clone
   // test; the model weights are not published.
