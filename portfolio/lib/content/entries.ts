@@ -30,7 +30,7 @@ export const entries: Entry[] = [
       src: '/images/squib.jpg',
       alt: 'Four tiny Squib games side by side: skiing, shuffleboard, numbered balls and a waiter',
     },
-    href: 'https://madebymix3d.com/squib/',
+    href: 'https://squib.madebymix3d.com/',
     org: 'MIX3D',
   },
   // From voice-lab's README: the numbers are its measurements, the dataset is
