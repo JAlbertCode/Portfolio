@@ -58,7 +58,7 @@ export const entries: Entry[] = [
     slug: 'mix3d-games',
     title: 'MIX3D',
     summary:
-      'My small game studio, making games for phone and browser. Eight are on the way, from a sandboarding game to a party card game, and anyone can sign up to test them first.',
+      'My small game studio, making games for phone and browser. Squib is out now and more are on the way, from a sandboarding game to a party card game, and anyone can sign up to test them first.',
     date: '2026-12-22',
     medium: 'build',
     practices: ['Engineering', 'Product & Design'],
