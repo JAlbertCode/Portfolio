@@ -15,6 +15,24 @@ import type { Entry } from './types'
  */
 export const entries: Entry[] = [
   // @sync:new  scripts/sync.mjs puts drafts with no other section here
+  // From Cutout Crimes' public site and its row in the MIX3D Games database.
+  // The game's code is in a private repo and isn't a source.
+  {
+    slug: 'cutout-crimes',
+    title: 'Cutout Crimes',
+    summary:
+      'A detective word game. Find the answers hidden in a jumble of letters, fill in the crossword, then use it to name the culprit before time runs out.',
+    date: '2026-12-26',
+    medium: 'build',
+    practices: ['Engineering', 'Product & Design'],
+    domains: ['Gaming'],
+    cover: {
+      src: '/images/cutout-crimes.jpg',
+      alt: 'The words Cutout Crimes in cut-out letters pinned to a corkboard, with red string leading to a hidden suspect',
+    },
+    href: 'https://cutoutcrimes.madebymix3d.com/',
+    org: 'MIX3D',
+  },
   // From Squib's public page on madebymix3d.com and its row in the MIX3D Games
   // database. The game's code is in a private repo and isn't a source.
   {
