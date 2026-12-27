@@ -20,7 +20,7 @@ const destinations = [
   {
     href: '/services',
     title: 'Services',
-    body: 'Speaking and workshops, advisory, custom development, and 3D printing. Formats, scope, and what you actually get.',
+    body: 'Speaking and workshops, advisory, games and custom builds, and 3D printing. Formats, scope, and what you actually get.',
   },
   {
     href: '/about',

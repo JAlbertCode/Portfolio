@@ -195,7 +195,7 @@ export interface Service {
 
 /**
  * TODO(jay): sign off on the deliverables and the "best for" line on the first
- *   two, or cut them. Nobody has confirmed these. They were written here from
+ *   card, or cut them. Nobody has confirmed these. They were written here from
  *   what the work looked like, and a bulleted list of what a buyer receives is
  *   a specification of the job whether or not it is labelled one. Same class of
  *   thing as the price that used to sit on the third card.
@@ -220,17 +220,17 @@ export const services: Service[] = [
     startingAt: null,
   },
   {
+    // Runs through the studio, so no deliverables here: what a project includes
+    // and how it is priced is for MIX3D to state, the same as Layerworks below.
     slug: 'custom-development',
-    title: 'Custom development',
+    title: 'Games and custom builds',
+    org: 'MIX3D',
     pitch:
-      'Reference implementations, developer tooling, integration work, and prototypes. The kind of build that has to be correct because other people are going to copy it.',
-    deliverables: [
-      'A scoped build with a fixed deliverable',
-      'Source in your repository, documented, with the setup path tested from scratch',
-      'A handover session with the team who will own it',
-    ],
-    fit: 'Best for teams who need something built well enough to hand to their developers as an example.',
-    cta: { label: 'Book a 15 minute call', href: site.booking },
+      'Games, prototypes and interactive pieces, from the first idea to launch. This work runs through MIX3D, my game studio.',
+    fit: 'Best for people with an idea for a game, and teams who want something people can play.',
+    cta: { label: 'Work with MIX3D', href: 'https://madebymix3d.com/work-with-us' },
+    // Developer tooling and integration work is not the studio's.
+    secondary: { label: 'Building developer tools? Book a call', href: site.booking },
     startingAt: null,
   },
   {
