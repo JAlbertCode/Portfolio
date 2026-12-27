@@ -15,22 +15,24 @@ import type { Entry } from './types'
  */
 export const entries: Entry[] = [
   // @sync:new  scripts/sync.mjs puts drafts with no other section here
-  // From Cutout Crimes' public site and its row in the MIX3D Games database.
-  // The game's code is in a private repo and isn't a source.
+  // From the MIX3D site itself: its title, description and front page. The
+  // games' code is in private repos and isn't a source. Games share this entry
+  // instead of getting their own. The date is the latest release, so each new
+  // game moves it back to the top.
   {
-    slug: 'cutout-crimes',
-    title: 'Cutout Crimes',
+    slug: 'mix3d-games',
+    title: 'MIX3D',
     summary:
-      'A detective word game. Find the answers hidden in a jumble of letters, fill in the crossword, then use it to name the culprit before time runs out.',
+      'My small game studio, making games for phone and browser. The latest are Sandsomnia, a one-touch sandboarding game, and Cutout Crimes, a detective crossword. More are on the way, and anyone can sign up to test them first.',
     date: '2026-12-26',
     medium: 'build',
     practices: ['Engineering', 'Product & Design'],
     domains: ['Gaming'],
     cover: {
-      src: '/images/cutout-crimes.jpg',
-      alt: 'The words Cutout Crimes in cut-out letters pinned to a corkboard, with red string leading to a hidden suspect',
+      src: '/images/mix3d-games.jpg',
+      alt: 'The MIX3D logo above title art for Cutout Crimes, Sandsomnia and Greenlit',
     },
-    href: 'https://cutoutcrimes.madebymix3d.com/play',
+    href: 'https://madebymix3d.com/',
     org: 'MIX3D',
   },
   // From Squib's public page on madebymix3d.com and its row in the MIX3D Games
@@ -69,24 +71,6 @@ export const entries: Entry[] = [
       alt: 'Spectrograms of Jay speaking, above, and the clone speaking, below',
     },
     detail: 'voice-clone',
-  },
-  // From the MIX3D site itself: its title, description and front page. The
-  // games' code is in private repos and isn't a source.
-  {
-    slug: 'mix3d-games',
-    title: 'MIX3D',
-    summary:
-      'My small game studio, making games for phone and browser, from a feed of tiny games to a detective crossword. New ones are on the way, and anyone can sign up to test them first.',
-    date: '2026-12-22',
-    medium: 'build',
-    practices: ['Engineering', 'Product & Design'],
-    domains: ['Gaming'],
-    cover: {
-      src: '/images/mix3d-games.jpg',
-      alt: 'The MIX3D logo above title art for four of its games',
-    },
-    href: 'https://madebymix3d.com/',
-    org: 'MIX3D',
   },
   // ------------------------------------------------------------------- 2025
   {
