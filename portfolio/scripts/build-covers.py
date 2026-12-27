@@ -12,10 +12,12 @@ One rule, applied to all of them:
   1. trim the uniform border the source was exported with, so a small mark on
      a big white plate becomes just the mark
   2. fit the whole thing inside a fixed 16:10 tile, never crop it
-  3. centre it on a transparent ground, so the card paints the leftover space
-     itself and the tile is correct in both themes. Baking the dark ground in
-     was the first attempt: it put black bands inside white cards the moment
-     anyone hit the theme toggle
+  3. fill the leftover space from the artwork itself, so every tile is the
+     same size on the page whatever shape its source is. A picture sits on a
+     blurred copy of itself, a mark on the plate it came with. The leftover
+     used to be transparent, which made a wide banner, a square and a tall
+     screenshot three different sizes of picture in one row. Nothing here
+     depends on the theme, so the tile is right in both
   4. grade it: a little desaturation, and a ceiling on luminance so no tile is
      brighter than the body text sitting next to it
 
@@ -26,7 +28,7 @@ are 1.97:1 and carry their titles hard against the left edge, so filling a
 Sources stay untouched in public/images. This writes public/covers.
 """
 
-from PIL import Image, ImageChops, ImageEnhance, ImageFilter
+from PIL import Image, ImageChops, ImageEnhance, ImageFilter, ImageOps
 from pathlib import Path
 import json
 import sys
@@ -45,7 +47,9 @@ OUT = ROOT / 'public' / 'covers'
 SIZES = ROOT / 'lib' / 'content' / 'cover-sizes.json'
 
 W, H = 1200, 750           # 16:10
-PAD = 0.94                 # the artwork never touches the tile edge
+PAD = 0.84                 # room around a mark on a plate
+PAD_SCREEN = 0.94          # a screen capture on a flat ground needs less
+SHORT = 0.16               # a gap up to this share of the picture is mirrored
 
 # Sources smaller than the tile used to be left at native size, because
 # Image.thumbnail only ever shrinks. A 480x360 frame then sat at 40% of a
@@ -62,20 +66,13 @@ MAX_LUMA = 232             # nothing brighter than --text
 PLATE_LUMA = 208           # ceiling for a mark exported onto a white plate
 PLATE_SHARE = 0.32         # ... which is any tile this much near-white
 
-# One inset, for all of them.
+# One frame, for all of them: every tile is filled to its edges. Some tiles
+# filled and others inset does not read as two treatments, it reads as broken
+# cards, so a new cover must go through this script like the rest.
 #
-# There was briefly a second path here: sources already cut to 16:10 filled
-# the tile edge to edge while everything else stayed inset. It fixed a real
-# problem (a photograph shrunk inside a 36px ring and desaturated looks like a
-# mistake) and created a worse one, because a grid of ninety cards where five
-# bleed and eighty-five have a margin does not read as two treatments. It
-# reads as five broken cards.
-#
-# So the inset is the style, and the colour problem is fixed where it actually
-# lived: in the grade. A photograph now keeps its saturation. It is still held
-# under the same luminance ceiling as everything else, which is the one rule
-# that has to apply to all of them or a bright tile outshines the text next to
-# it.
+# A photograph keeps its saturation. It is still held under the same luminance
+# ceiling as everything else, which is the one rule that has to apply to all of
+# them or a bright tile outshines the text next to it.
 PHOTO_SATURATION = 1.0
 
 # Too small or too empty for any treatment to rescue. These render as a
@@ -119,11 +116,53 @@ def is_dense(art):
     return colours is None or len(colours) > DENSE_COLOURS
 
 
-def fit(art):
-    """Scale to fit inside the padded tile, growing a small source if it can
+def plate_for(im, art):
+    """The flat colour a mark sits on, or None for a picture."""
+    if art.getchannel('A').getextrema()[0] < 250:
+        # A bare mark: dark marks get a light plate, light ones a dark plate.
+        small = art.resize((64, 64))
+        px = [(sum(p[:3]) / 3, p[3]) for p in small.getdata()]
+        weight = sum(a for _, a in px) or 1
+        luma = sum(v * a for v, a in px) / weight
+        return (236, 236, 236) if luma < 140 else (22, 22, 24)
+    if art.size == im.size:
+        return None
+    return im.convert('RGB').getpixel((0, 0))
+
+
+def ground(art, plate):
+    """What fills the tile behind the artwork."""
+    if plate:
+        return Image.new('RGBA', (W, H), plate + (255,))
+    scale = max(W / art.width, H / art.height) * 1.1
+    small = art.convert('RGB').resize(
+        (max(1, round(art.width * scale / 8)), max(1, round(art.height * scale / 8))), Image.LANCZOS
+    )
+    left, top = (small.width - W // 8) // 2, (small.height - H // 8) // 2
+    small = small.crop((left, top, left + W // 8, top + H // 8 + 1))
+    small = small.filter(ImageFilter.GaussianBlur(5)).resize((W, H), Image.BICUBIC)
+    blurred = ImageEnhance.Brightness(small).enhance(0.82)
+
+    # A narrow gap is filled by mirroring the picture's own edge, softened, so
+    # there is no visible seam between the picture and its surround.
+    rgb = art.convert('RGB')
+    x, y = (W - art.width) // 2, (H - art.height) // 2
+    if max(x / art.width, y / art.height) <= SHORT:
+        mirrored = Image.new('RGB', (W, H))
+        for col in (-1, 0, 1):
+            for row in (-1, 0, 1):
+                part = ImageOps.mirror(rgb) if col else rgb
+                part = ImageOps.flip(part) if row else part
+                mirrored.paste(part, (x + col * art.width, y + row * art.height))
+        blurred = mirrored.filter(ImageFilter.GaussianBlur(9))
+    return blurred.convert('RGBA')
+
+
+def fit(art, pad):
+    """Scale to fit inside the tile, growing a small source if it can
     take it. Never crops: the stream banners carry their titles hard against
     the left edge and a fill-crop sliced them."""
-    limit_w, limit_h = round(W * PAD), round(H * PAD)
+    limit_w, limit_h = round(W * pad), round(H * pad)
     scale = min(limit_w / art.width, limit_h / art.height)
     if scale > 1:
         scale = min(scale, MAX_UPSCALE_DENSE if is_dense(art) else MAX_UPSCALE_FLAT)
@@ -179,11 +218,14 @@ def build(name):
         im = im.convert('RGBA')
 
     out = OUT / (Path(name).stem + '.webp')
-    art = fit(trim(im))
+    art = trim(im)
+    plate = plate_for(im, art)
+    pad = 1 if not plate else PAD_SCREEN if is_dense(art) else PAD
+    art = fit(art, pad)
     if is_dense(art):
         art = sharpen(art)
 
-    tile = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+    tile = ground(art, plate)
     tile.paste(art, ((W - art.width) // 2, (H - art.height) // 2), art)
 
     ceiling, share = ceiling_for(art)
@@ -191,7 +233,7 @@ def build(name):
     # little, because a dozen saturated brand marks in one grid fight.
     saturation = PHOTO_SATURATION if is_dense(art) else SATURATION
     quality = 88 if is_dense(art) else 84
-    grade(tile, ceiling, saturation).save(out, 'WEBP', quality=quality, method=6)
+    grade(tile, ceiling, saturation).convert('RGB').save(out, 'WEBP', quality=quality, method=6)
     return art.size, out.stat().st_size, ceiling, share, im.size
 
 
