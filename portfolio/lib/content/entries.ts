@@ -30,7 +30,7 @@ export const entries: Entry[] = [
       src: '/images/cutout-crimes.jpg',
       alt: 'The words Cutout Crimes in cut-out letters pinned to a corkboard, with red string leading to a hidden suspect',
     },
-    href: 'https://cutoutcrimes.madebymix3d.com/',
+    href: 'https://cutoutcrimes.madebymix3d.com/play',
     org: 'MIX3D',
   },
   // From Squib's public page on madebymix3d.com and its row in the MIX3D Games
