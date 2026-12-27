@@ -30,7 +30,7 @@ export const entries: Entry[] = [
     domains: ['Gaming'],
     cover: {
       src: '/images/mix3d-games.jpg',
-      alt: 'The MIX3D logo above title art for four of its games',
+      alt: 'The MIX3D logo above title art for Cutout Crimes, Sandsomnia and Greenlit',
     },
     href: 'https://madebymix3d.com/',
     org: 'MIX3D',
