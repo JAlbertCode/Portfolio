@@ -36,72 +36,82 @@ function count(once: boolean) {
 const views = [count(false), count(true)]
 const widest = Math.max(...views.flatMap((v) => v.bars.map((b) => b.n)))
 
+const LABELS = ['Count every message', 'Count each customer’s problem once']
+
+/**
+ * The practice task from the workshop, counted two ways. Framed like the
+ * real-or-clone test, the other thing on the site that a visitor operates, and
+ * the bars are the ones Speaking and About already use.
+ */
 export default function CountTwoWays() {
-  const [once, setOnce] = useState(false)
-  const { bars, left } = views[once ? 1 : 0]
+  const [view, setView] = useState(0)
+  const { bars, left } = views[view]
 
   return (
-    <div className="grid gap-x-12 gap-y-8 lg:grid-cols-[1.35fr_1fr]">
-      <div className="min-w-0">
-        <h2 className="font-display text-xl text-text sm:text-2xl">The task you start with</h2>
-        <p className="mt-3 max-w-prose leading-relaxed text-muted">
-          24 messages to a made-up lamp shop. The question: what was the biggest problem in the week
-          of January 4?
-        </p>
-        <ol
-          tabIndex={0}
-          aria-label="Customer messages"
-          className="mt-5 h-96 overflow-y-auto border-t border-line-strong text-sm lg:h-[34rem]"
-        >
-          {messages.map((m, i) => (
-            <li key={i} className="border-b border-line py-2.5 pr-3 sm:grid sm:grid-cols-[8.5rem_1fr] sm:gap-3">
-              <span className="block text-muted">
-                Jan {m.day}, {m.from}
-              </span>
-              <span>
-                <span className={left[i] ? 'text-muted line-through' : 'text-text'}>{m.text}</span>
-                {left[i] ? <span className="block text-accent">{left[i]}</span> : null}
-              </span>
-            </li>
-          ))}
-        </ol>
+    <section
+      className="mt-12 rounded-lg border border-line bg-surface p-5 sm:p-7"
+      aria-labelledby="task-heading"
+    >
+      <h2 id="task-heading" className="font-display text-2xl text-text">
+        The task you start with
+      </h2>
+      <p className="mt-2 max-w-[62ch] text-base leading-relaxed text-muted">
+        24 messages to a made-up lamp shop. What was the biggest problem in the week of January 4?
+        Some customers wrote more than once, and one message came from the week before.
+      </p>
+
+      <div className="mt-5 flex flex-wrap gap-2">
+        {LABELS.map((label, i) => (
+          <button
+            key={label}
+            type="button"
+            aria-pressed={view === i}
+            onClick={() => setView(i)}
+            className={`chip ${view === i ? 'chip-on' : ''}`}
+          >
+            {label}
+          </button>
+        ))}
       </div>
 
-      <div className="min-w-0">
-        <h2 className="font-display text-xl text-text sm:text-2xl">Two ways to count</h2>
-        <div className="mt-5 grid gap-2">
-          {['Count every message', 'Count each customer’s problem once'].map((label, i) => (
-            <button
-              key={label}
-              type="button"
-              aria-pressed={once === (i === 1)}
-              onClick={() => setOnce(i === 1)}
-              className="min-h-12 cursor-pointer rounded-md border border-line-strong px-4 py-2 text-left font-medium text-text aria-pressed:border-text aria-pressed:bg-text aria-pressed:text-bg"
-            >
-              {label}
-            </button>
-          ))}
-        </div>
-        <ul className="mt-6 space-y-3">
-          {bars.map(({ p, n }, i) => (
-            <li key={p}>
-              <span className={`flex justify-between ${i ? 'text-muted' : 'font-medium text-text'}`}>
-                <span>{problems[p]}</span>
-                <span>{n}</span>
-              </span>
+      <ul className="mt-5 max-w-xl" aria-live="polite">
+        {bars.map(({ p, n }, i) => (
+          <li key={p} className="flex items-center gap-4 border-b border-line py-2">
+            <span className={`w-36 shrink-0 text-sm sm:w-44 ${i ? 'text-muted' : 'text-text'}`}>
+              {problems[p]}
+            </span>
+            <span aria-hidden="true" className="min-w-0 flex-1">
               <span
-                className={`mt-1 block h-3.5 transition-[width] duration-300 ${i ? 'bg-faint' : 'bg-accent'}`}
+                className={`block h-1 rounded-full transition-[width] duration-200 ${i ? 'bg-line-strong' : 'bg-accent'}`}
                 style={{ width: `${(n / widest) * 100}%` }}
               />
-            </li>
-          ))}
-        </ul>
-        <p aria-live="polite" className="mt-6 min-h-32 leading-relaxed text-text">
-          {once
-            ? 'Damaged lamps are the biggest problem, with 5 customers. Late delivery drops to 3, because two customers wrote more than once and one message came from the week before.'
-            : 'Late delivery looks like the biggest problem, with 7 messages. Four of those shouldn’t be counted.'}
-        </p>
-      </div>
-    </div>
+            </span>
+            <span className="label ml-auto">{n}</span>
+          </li>
+        ))}
+      </ul>
+
+      <p className="label mt-8 mb-3">The messages</p>
+      <ol
+        tabIndex={0}
+        aria-label="The messages"
+        className="h-80 overflow-y-auto border-y border-line text-sm leading-relaxed"
+      >
+        {messages.map((m, i) => (
+          <li
+            key={i}
+            className="border-b border-line py-2.5 pr-3 last:border-b-0 sm:grid sm:grid-cols-[10rem_1fr] sm:gap-4"
+          >
+            <span className="block text-muted">
+              Jan {m.day}, {m.from}
+            </span>
+            <span>
+              <span className={left[i] ? 'text-muted line-through' : 'text-text'}>{m.text}</span>
+              {left[i] ? <span className="block text-muted">{left[i]}</span> : null}
+            </span>
+          </li>
+        ))}
+      </ol>
+    </section>
   )
 }
