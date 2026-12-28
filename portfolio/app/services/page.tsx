@@ -5,7 +5,7 @@ import SpeakingSection from '@/components/sections/SpeakingSection'
 export const metadata: Metadata = {
   title: 'Services',
   description:
-    'An AI workshop for teams, speaking, advisory, custom development, and 3D printing. Formats, scope, and what you actually get.',
+    'Speaking, advisory, custom development, and 3D printing. Formats, scope, and what you actually get.',
 }
 
 /**

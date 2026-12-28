@@ -1,7 +1,6 @@
 import Link from 'next/link'
 import { isExternal } from '@/lib/content'
 import { services } from '@/lib/site'
-import { workshop } from '@/lib/workshop'
 
 /**
  * Three service cards, and the buttons line up.
@@ -22,26 +21,7 @@ export default function ServicesSection() {
       */}
       <h1 className="font-display text-2xl text-text sm:text-3xl">Services</h1>
 
-      {/* The workshop has its own page and a price, so it takes a full row above
-          the cards instead of making a fourth one that wraps by itself. Same rule,
-          heading and text as the cards. */}
-      <div className="mt-8 grid gap-x-10 gap-y-5 border-t border-line pt-4 lg:grid-cols-[1fr_auto] lg:items-end">
-        <div>
-          <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-            <h3 className="font-display text-lg text-text">{workshop.title}</h3>
-            <span className="label">Workshop</span>
-          </div>
-          <p className="mt-3 max-w-[62ch] text-sm leading-relaxed text-muted">{workshop.pitch}</p>
-          <p className="mt-3 text-sm text-text">
-            {workshop.price} for each of the first three teams, then {workshop.laterPrice}.
-          </p>
-        </div>
-        <Link href={workshop.href} className="cta-ghost">
-          See the workshop
-        </Link>
-      </div>
-
-      <div className="mt-12 grid items-stretch gap-5 lg:grid-cols-3">
+      <div className="mt-8 grid items-stretch gap-5 lg:grid-cols-3">
         {services.map((service, i) => (
           <div key={service.slug} className="flex h-full flex-col border-t border-line pt-4">
             <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
