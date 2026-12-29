@@ -52,16 +52,15 @@ export const site = {
   /**
    * One line. Meta description, and the line under the name.
    *
-   * Deliberately plural. Developer relations is one of the things Jay does,
-   * not the category he sits in, and a single job title here would narrow a
-   * decade of product, engineering, community and hardware work down to the
-   * most recent job.
+   * Leads with the current job, then the wider practice, so a decade of
+   * product, engineering and community work is not narrowed to one title.
+   * Hardware is left out on purpose: it is not a focus now.
    */
   tagline:
-    'Product, engineering, and developer relations. Building across AI, games, hardware, and the web since 2014.',
+    'Solutions engineer working across product, engineering, and developer relations. Building in AI, games, and the web since 2014.',
 
   /** The line under the name. Shorter than the tagline, same job. */
-  standfirst: 'Product, engineering, and developer relations.',
+  standfirst: 'Solutions engineer working across product, engineering, and developer relations.',
 
   /**
    * TODO(jay): rewrite in your own voice. This is a compression of the V2 copy
@@ -69,7 +68,7 @@ export const site = {
    * relations were the whole job.
    */
   intro: [
-    'I build things and then help other people build them. Some of that is product and engineering work, some is developer relations, some is community, and some is 3D printing.',
+    'I build things and then help other people build them. Right now I do that as a solutions engineer at the Midnight Foundation. Before that it was product and engineering work, developer relations, and community.',
     'A decade of it across AI, decentralised compute, blockchains, gaming, augmented reality, finance, and civic tech. All of it is on this site, including the things that never shipped.',
   ],
 } as const
@@ -290,8 +289,16 @@ export interface Role {
 export const roles: Role[] = [
   {
     org: 'Midnight Foundation',
+    title: 'Solutions Engineer',
+    period: 'Sep 2026 - present',
+    detail:
+      'Open-source example apps that partners build from, partner programmes, and the After Midnight livestream.',
+    href: 'https://midnight.network',
+  },
+  {
+    org: 'Midnight Foundation',
     title: 'DevRel Engineer',
-    period: 'Aug 2025 - present',
+    period: 'Aug 2025 - Sep 2026',
     detail:
       'Reference dApp examples, technical writing, developer programmes, and the weekly Fireside Dev Hang.',
     href: 'https://midnight.network',

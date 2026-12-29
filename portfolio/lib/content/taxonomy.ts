@@ -22,7 +22,7 @@ export const MEDIUM_LABELS: Record<Medium, { singular: string; plural: string; b
   build: {
     singular: 'Build',
     plural: 'Things I built',
-    blurb: 'Apps, dApps, games, and hardware, shipped or prototyped.',
+    blurb: 'Apps, dApps, and games, shipped or prototyped.',
   },
   talk: {
     singular: 'Talk',
@@ -47,7 +47,6 @@ export const PRACTICES = [
   'Product & Design',
   'Community & Education',
   'Writing & Research',
-  'Hardware & Fabrication',
 ] as const
 export type Practice = (typeof PRACTICES)[number]
 

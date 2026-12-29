@@ -9,7 +9,7 @@ import './globals.css'
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} — developer relations`,
+    default: `${site.name}, solutions engineer`,
     template: `%s — ${site.name}`,
   },
   description: site.tagline,

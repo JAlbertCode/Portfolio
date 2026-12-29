@@ -13,8 +13,8 @@ import { site } from '@/lib/site'
  * goes to /services, anyone deciding whether to hire him goes to /about, and
  * both are previewed here with enough substance to make the click informed.
  *
- * The line under the name names three practices rather than one. Developer
- * relations is a thing Jay does, not the category he sits in.
+ * The line under the name gives the current job, then the three practices
+ * around it.
  *
  * The hero was half a viewport of nothing: a name, one sentence and six links,
  * with the work starting below the fold. Restraint is not the same as absence,

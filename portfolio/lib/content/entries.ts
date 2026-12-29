@@ -910,7 +910,7 @@ export const entries: Entry[] = [
       'A phone case for the early-2010s iPhone that swapped its face plate and carried a battery, so it could be restyled without being replaced.',
     date: '2014-07',
     medium: 'build',
-    practices: ['Hardware & Fabrication', 'Product & Design'],
+    practices: ['Product & Design'],
     domains: ['Consumer & Commerce'],
     cover: {
       src: '/images/custom-phone-case.png',
@@ -1376,7 +1376,7 @@ export const entries: Entry[] = [
     date: '2026-08-30',
     updated: '2026-08-31',
     medium: 'build',
-    practices: ['Engineering', 'Product & Design', 'Hardware & Fabrication'],
+    practices: ['Engineering', 'Product & Design'],
     domains: ['Consumer & Commerce'],
     tech: ['React', 'Vite', 'Tailwind', 'Framer Motion'],
     cover: { src: '/images/layerworks-storefront.png', alt: 'The Layerworks storefront, with the capsule slab in its 3D viewer and the dimension callouts' },
