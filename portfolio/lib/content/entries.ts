@@ -23,14 +23,14 @@ export const entries: Entry[] = [
     slug: 'mix3d-games',
     title: 'MIX3D',
     summary:
-      'My small game studio, making games for phone and browser. The latest are Sandsomnia, a one-touch sandboarding game, and Cutout Crimes, a detective crossword. More are on the way, and anyone can sign up to test them first.',
-    date: '2026-12-26',
+      'My small game studio, making games for phone and browser. The latest are Nickel Knockout, a coin-flicking game with real table physics, and Sandsomnia, a one-touch sandboarding game. More are on the way, and anyone can sign up to test them first.',
+    date: '2026-12-29',
     medium: 'build',
     practices: ['Engineering', 'Product & Design'],
     domains: ['Gaming'],
     cover: {
       src: '/images/mix3d-games.jpg',
-      alt: 'The MIX3D logo above title art for Cutout Crimes, Sandsomnia and Greenlit',
+      alt: 'The MIX3D logo above title art for Cutout Crimes, Sandsomnia and Nickel Knockout',
     },
     href: 'https://madebymix3d.com/',
     org: 'MIX3D',
