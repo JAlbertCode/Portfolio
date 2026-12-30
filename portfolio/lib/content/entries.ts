@@ -17,13 +17,12 @@ export const entries: Entry[] = [
   // @sync:new  scripts/sync.mjs puts drafts with no other section here
   // From the MIX3D site itself: its title, description and front page. The
   // games' code is in private repos and isn't a source. Games share this entry
-  // instead of getting their own. The date is the latest release, so each new
-  // game moves it back to the top.
+  // instead of getting their own, and the text doesn't name them.
   {
     slug: 'mix3d-games',
     title: 'MIX3D',
     summary:
-      'My small game studio, making games for phone and browser. The latest are Greenlit, where you run a movie studio, and Nickel Knockout, a coin-flicking game with real table physics. More are on the way, and anyone can sign up to test them first.',
+      'My small game studio, making games for phone and browser. Several are out now, more are on the way, and anyone can sign up to test them first.',
     date: '2026-12-30',
     medium: 'build',
     practices: ['Engineering', 'Product & Design'],
