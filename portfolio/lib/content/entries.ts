@@ -17,20 +17,19 @@ export const entries: Entry[] = [
   // @sync:new  scripts/sync.mjs puts drafts with no other section here
   // From the MIX3D site itself: its title, description and front page. The
   // games' code is in private repos and isn't a source. Games share this entry
-  // instead of getting their own. The date is the latest release, so each new
-  // game moves it back to the top.
+  // instead of getting their own, and the text doesn't name them.
   {
     slug: 'mix3d-games',
     title: 'MIX3D',
     summary:
-      'My small game studio, making games for phone and browser. The latest are Sandsomnia, a one-touch sandboarding game, and Cutout Crimes, a detective crossword. More are on the way, and anyone can sign up to test them first.',
-    date: '2026-12-26',
+      'My small game studio, making games for phone and browser. Several are out now, more are on the way, and anyone can sign up to test them first.',
+    date: '2026-12-30',
     medium: 'build',
     practices: ['Engineering', 'Product & Design'],
     domains: ['Gaming'],
     cover: {
       src: '/images/mix3d-games.jpg',
-      alt: 'The MIX3D logo above title art for Cutout Crimes, Sandsomnia and Greenlit',
+      alt: 'The MIX3D logo above title art for Greenlit, Nickel Knockout, Sandsomnia and Cutout Crimes',
     },
     href: 'https://madebymix3d.com/',
     org: 'MIX3D',
