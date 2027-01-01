@@ -12,8 +12,9 @@ const nav = [
   { href: '/services', label: 'Services' },
   { href: '/about', label: 'About' },
 ]
+const askLink = { href: '/ask', label: 'Ask' }
 
-export default function Header() {
+export default function Header({ ask = false }: { ask?: boolean }) {
   // The home page opens with his name set at four rems. Printing it again in
   // the bar directly above that is the same word twice in one screen, in two
   // different forms of it. Every other route needs the wordmark, because it is
@@ -46,7 +47,7 @@ export default function Header() {
               : 'order-last flex w-full items-center gap-5 sm:order-none sm:w-auto'
           }
         >
-          {nav.map((item) => (
+          {(ask ? [...nav.slice(0, 2), askLink, ...nav.slice(2)] : nav).map((item) => (
             <Link
               key={item.href}
               href={item.href}

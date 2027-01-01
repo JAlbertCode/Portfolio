@@ -3,6 +3,7 @@ import Script from 'next/script'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import { fontVars } from '@/lib/fonts'
+import { askReady } from '@/lib/ask'
 import { site } from '@/lib/site'
 import './globals.css'
 
@@ -60,7 +61,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a href="#main" className="skip-link">
           Skip to content
         </a>
-        <Header />
+        <Header ask={askReady()} />
         <main id="main">{children}</main>
         <Footer />
 
